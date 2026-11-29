@@ -11,8 +11,9 @@ DATA_DIR = PROJECT_ROOT / "data"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 MODELS_DIR = PROJECT_ROOT / "models"
 REPORTS_DIR = PROJECT_ROOT / "reports"
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 
-for directory in (DATA_DIR, OUTPUTS_DIR, MODELS_DIR, REPORTS_DIR):
+for directory in (DATA_DIR, OUTPUTS_DIR, MODELS_DIR, REPORTS_DIR, SCRIPTS_DIR):
     directory.mkdir(parents=True, exist_ok=True)
 
 FILES = {
@@ -63,14 +64,15 @@ def resolve_file(filename: str, preferred_dir: Optional[Path] = None) -> Path:
     if preferred_dir:
         candidates.append(preferred_dir / filename)
     candidates.extend([
-        PROJECT_ROOT / filename,
-        DATASET_DIR / filename,
         DATA_DIR / filename,
         OUTPUTS_DIR / filename,
+        MODELS_DIR / filename,
+        PROJECT_ROOT / filename,
+        DATASET_DIR / filename,
     ])
 
     for candidate in candidates:
         if candidate.exists():
             return candidate
 
-    return (preferred_dir / filename) if preferred_dir else (PROJECT_ROOT / filename)
+    return (preferred_dir / filename) if preferred_dir else (DATA_DIR / filename)

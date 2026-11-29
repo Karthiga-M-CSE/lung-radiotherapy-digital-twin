@@ -22,32 +22,10 @@ pip install -r requirements.txt
 
 ## Usage
 
-### 1. Interactive Dashboard
+###  Interactive Dashboard
 The easiest way to interact with the digital twin system is through the Streamlit web application. Start the app by running:
 
 streamlit run app.py
 
 This will launch a web interface where you can upload 4D-CT scans and corresponding RPM respiratory signals to visualize the predictive models in action.
 
-### 2. Standalone Pipeline Scripts
-The project pipeline is modular and can be run step-by-step via the CLI:
-
-- Extract Ground Truth Trajectories: 
-  python layer1_tumor_segmentation.py
-
-- Run Ridge Motion Prediction: 
-  python respiratory_motion_prediction.py
-
-- Run Kalman Filter Baseline: 
-  python kalman_motion_predictor.py
-
-- Calculate Uncertainty & Safety Gates: 
-  python uncertainty_safety_gate.py
-
-- Generate Digital Twin State: 
-  python digital_twin_state.py
-
-- Evaluate the Replanning Trigger: 
-  python replanning_trigger.py
-
-Disclaimer: This is a research prototype only and is not intended for clinical treatment decisions.
